@@ -1,17 +1,27 @@
-import React from 'react';
+import type { Metadata } from 'next';
+import { Inter } from 'next/font/google';
+import '@/styles/globals.css';
+import { AuthProvider } from '@/contexts/AuthContext';
 
-const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-    return (
-        <div>
-            <header>
-                <h1>My Next.js App</h1>
-            </header>
-            <main>{children}</main>
-            <footer>
-                <p>Footer content here</p>
-            </footer>
-        </div>
-    );
+const inter = Inter({ subsets: ['latin'] });
+
+export const metadata: Metadata = {
+  title: 'Next.js Firebase Auth Starter',
+  description: 'A Next.js starter with Firebase Authentication',
 };
 
-export default Layout;
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en">
+      <body className={inter.className}>
+        <AuthProvider>
+          {children}
+        </AuthProvider>
+      </body>
+    </html>
+  );
+}
