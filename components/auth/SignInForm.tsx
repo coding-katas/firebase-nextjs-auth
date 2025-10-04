@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
+import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -12,7 +13,9 @@ export function SignInForm() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
   const { signIn } = useAuth();
+  const router = useRouter();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -21,10 +24,18 @@ export function SignInForm() {
 
     try {
       await signIn(email, password);
+      console.log('✅ Sign in successful');
+      setSuccess(true);
+      setError('');
+
+      // Redirect to dashboard after successful sign in
+      router.push('/dashboard');
+
     } catch (err: any) {
+      console.error('❌ Sign in error:', err);
       setError(err.message || 'Failed to sign in');
-    } finally {
       setLoading(false);
+      setSuccess(false);
     }
   };
 
@@ -39,6 +50,12 @@ export function SignInForm() {
           {error && (
             <div className="bg-red-50 text-red-600 p-3 rounded-md text-sm">
               {error}
+            </div>
+          )}
+
+          {success && (
+            <div className="bg-green-50 text-green-600 p-3 rounded-md text-sm">
+              ✅ Sign in successful! Redirecting to dashboard...
             </div>
           )}
           
@@ -73,7 +90,12 @@ export function SignInForm() {
           </div>
 
           <Button type="submit" className="w-full" disabled={loading}>
-            {loading ? 'Signing in...' : 'Sign In'}
+            {loading && success
+              ? 'Signed in! Redirecting...'
+              : loading
+              ? 'Signing in...'
+              : 'Sign In'
+            }
           </Button>
         </form>
       </CardContent>

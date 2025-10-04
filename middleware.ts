@@ -2,30 +2,24 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
 export function middleware(request: NextRequest) {
-  // This is a simplified middleware. For full Firebase Auth protection,
-  // you'll need to verify the Firebase token on the server side.
-  // For now, we'll just pass through all requests.
-  
-  const protectedRoutes = ['/dashboard', '/profile'];
-  const authRoutes = ['/signin', '/signup'];
-  const { pathname } = request.nextUrl;
+  // Temporarily disabled middleware for client-side Firebase Auth
+  // This middleware was causing redirect loops because:
+  // 1. It expects server-side session cookies which Firebase client-side auth doesn't provide
+  // 2. Client-side auth state is handled by React components, not middleware
 
-  // Check if user has a session cookie (you'll need to set this after sign in)
-  const hasSession = request.cookies.has('session');
+  // For production, you would:
+  // 1. Use Firebase Admin SDK to verify tokens server-side
+  // 2. Set proper session cookies after authentication
+  // 3. Use this middleware to protect routes server-side
 
-  // Redirect authenticated users away from auth pages
-  if (hasSession && authRoutes.some(route => pathname.startsWith(route))) {
-    return NextResponse.redirect(new URL('/dashboard', request.url));
-  }
-
-  // Redirect unauthenticated users to signin
-  if (!hasSession && protectedRoutes.some(route => pathname.startsWith(route))) {
-    return NextResponse.redirect(new URL('/signin', request.url));
-  }
-
+  console.log('🔍 Middleware: Allowing all requests (client-side auth)');
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ['/dashboard/:path*', '/profile/:path*', '/signin', '/signup'],
+  // Temporarily disable middleware by matching no routes
+  matcher: [],
+
+  // To re-enable, use:
+  // matcher: ['/dashboard/:path*', '/profile/:path*', '/signin', '/signup'],
 };

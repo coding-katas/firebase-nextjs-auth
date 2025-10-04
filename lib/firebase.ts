@@ -1,5 +1,5 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
-import { getAuth, GoogleAuthProvider } from 'firebase/auth';
+import { getAuth, GoogleAuthProvider, setPersistence, browserLocalPersistence } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 
 const firebaseConfig = {
@@ -11,10 +11,41 @@ const firebaseConfig = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
+// Validate Firebase configuration
+if (!firebaseConfig.apiKey || firebaseConfig.apiKey === 'your-firebase-api-key') {
+  console.error('❌ Firebase is not configured!');
+  console.error('📋 Please follow these steps:');
+  console.error('1. Create a Firebase project at https://console.firebase.google.com');
+  console.error('2. Get your Firebase config from Project Settings');
+  console.error('3. Update .env.local with your Firebase credentials');
+  console.error('4. See docs/FIREBASE_SETUP.md for detailed instructions');
+  throw new Error('Firebase configuration is missing. Please set up your .env.local file.');
+}
+
 // Initialize Firebase (client-side)
 const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
 const auth = getAuth(app);
 const db = getFirestore(app);
 const googleProvider = new GoogleAuthProvider();
+
+// Debug Firebase connection
+console.log('🔥 Firebase initialized with project:', firebaseConfig.projectId);
+
+// Set auth persistence to local storage (browser restart safe)
+if (typeof window !== 'undefined') {
+  setPersistence(auth, browserLocalPersistence).then(() => {
+    console.log('✅ Auth persistence set to local storage');
+  }).catch((error) => {
+    console.warn('⚠️ Failed to set auth persistence:', error);
+  });
+
+  // Test Firestore connectivity (optional)
+  import('firebase/firestore').then(({ enableNetwork }) => {
+    // Ensure network is enabled for Firestore
+    enableNetwork(db).catch((error) => {
+      console.warn('⚠️ Failed to enable Firestore network:', error);
+    });
+  });
+}
 
 export { app, auth, db, googleProvider };

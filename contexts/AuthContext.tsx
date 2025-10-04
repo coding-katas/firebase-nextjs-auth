@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useState } from 'react';
 import {
-  User,
+  type User,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   signOut as firebaseSignOut,
@@ -34,52 +34,86 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (user) => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      console.log('🔄 Auth state changed:', user ? `User: ${user.email}` : 'No user');
       setUser(user);
       setLoading(false);
 
-      // Create/update user document in Firestore
+      // Handle Firestore operations separately and asynchronously
       if (user) {
-        const userRef = doc(db, 'users', user.uid);
-        const userDoc = await getDoc(userRef);
-        
-        if (!userDoc.exists()) {
-          await setDoc(userRef, {
-            uid: user.uid,
-            email: user.email,
-            displayName: user.displayName,
-            photoURL: user.photoURL,
-            createdAt: new Date().toISOString(),
-            updatedAt: new Date().toISOString(),
-          });
-        }
+        // Don't await this - let it run in background
+        handleUserFirestoreDocument(user).catch((error) => {
+          console.warn('⚠️ Background Firestore operation failed:', error);
+        });
       }
     });
 
     return unsubscribe;
   }, []);
 
+  const handleUserFirestoreDocument = async (user: User) => {
+    try {
+      const userRef = doc(db, 'users', user.uid);
+      const userDoc = await getDoc(userRef);
+
+      if (!userDoc.exists()) {
+        await setDoc(userRef, {
+          uid: user.uid,
+          email: user.email,
+          displayName: user.displayName,
+          photoURL: user.photoURL,
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+        });
+        console.log('✅ User document created in Firestore');
+      }
+    } catch (firestoreError) {
+      console.warn('⚠️ Failed to access Firestore:', firestoreError);
+      // This is fine - authentication works without Firestore
+    }
+  };
+
   const signIn = async (email: string, password: string) => {
     await signInWithEmailAndPassword(auth, email, password);
   };
 
   const signUp = async (email: string, password: string, name: string) => {
-    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-    
-    // Update profile with display name
-    await updateProfile(userCredential.user, {
-      displayName: name,
-    });
+    try {
+      console.log('🔄 Creating user account...');
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      console.log('✅ Firebase Auth account created');
 
-    // Create user document in Firestore
-    await setDoc(doc(db, 'users', userCredential.user.uid), {
-      uid: userCredential.user.uid,
-      email: userCredential.user.email,
-      displayName: name,
-      photoURL: null,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    });
+      // Update profile with display name
+      console.log('🔄 Updating user profile...');
+      await updateProfile(userCredential.user, {
+        displayName: name,
+      });
+      console.log('✅ User profile updated');
+
+      // Create user document in Firestore with error handling
+      try {
+        console.log('🔄 Creating Firestore document...');
+        await setDoc(doc(db, 'users', userCredential.user.uid), {
+          uid: userCredential.user.uid,
+          email: userCredential.user.email,
+          displayName: name,
+          photoURL: null,
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+        });
+        console.log('✅ User document created successfully in Firestore');
+      } catch (firestoreError) {
+        console.warn('⚠️ Failed to create user document in Firestore:', firestoreError);
+        // Don't throw - user account was created successfully, just Firestore failed
+        console.log('✅ Sign up completed successfully (without Firestore document)');
+      }
+
+      console.log('✅ Sign up process completed successfully');
+      return userCredential.user;
+    } catch (error) {
+      console.error('❌ Sign up failed:', error);
+      throw error;
+    }
   };
 
   const signInWithGoogle = async () => {

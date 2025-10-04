@@ -1,0 +1,5 @@
+{
+  "gcpProjectId": "project-custom-01",
+  "region": "europe-west3",
+  "databaseId": "firestore-test"
+}

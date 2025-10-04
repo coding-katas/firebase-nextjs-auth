@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "context7": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@upstash/context7-mcp", "--api-key", "ctx7sk-d93726ed-5f7c-4301-8a64-a03e20184d3c"]
+    },
+    "playwright": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@playwright/mcp@latest"]
+      },
+
+      "shadcn-ui": {
+        "command": "npx",
+        "args": [
+          "@jpisnice/shadcn-ui-mcp-server"
+        ]
+      }
+  }
+}
