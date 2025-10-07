@@ -6,6 +6,7 @@ import { useUserStore } from '@/stores/userStore';
 import { doc, getDoc } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { sellerProfileRepo } from '@/lib/repositories/sellerProfileRepo';
+import { UserRole } from '@/lib/schemas';
 
 export function AuthSync() {
   const { user, loading } = useAuth();
@@ -55,7 +56,7 @@ export function AuthSync() {
             id: user.uid,
             email: user.email || '',
             name: user.displayName || user.email?.split('@')[0] || 'User',
-            roles: ['BUYER', 'SELLER'] as const, // Default to both roles when Firestore fails
+            roles: ['BUYER', 'SELLER'] as UserRole[], // Default to both roles when Firestore fails
             createdAt: new Date(),
           };
 
@@ -69,7 +70,7 @@ export function AuthSync() {
           id: user.uid,
           email: user.email || '',
           name: user.displayName || user.email?.split('@')[0] || 'User',
-          roles: ['BUYER', 'SELLER'] as const, // Default to both roles for testing
+          roles: ['BUYER', 'SELLER'] as UserRole[], // Default to both roles for testing
           createdAt: new Date(),
         };
         setCurrentUser(basicUser);

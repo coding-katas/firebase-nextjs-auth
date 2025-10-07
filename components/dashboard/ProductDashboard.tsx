@@ -17,6 +17,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Plus, Edit, Trash2, Search, DollarSign, Package } from "lucide-react";
 import { Product } from "@/lib/schemas";
+import { AddProductDialog } from "./AddProductDialog";
 
 interface ProductDashboardProps {
   sellerId?: string; // If provided, shows products for specific seller
@@ -115,11 +116,8 @@ export function ProductDashboard({ sellerId, isPublic = false }: ProductDashboar
               : "Manage your product inventory"}
           </p>
         </div>
-        {isOwner && (
-          <Button>
-            <Plus className="mr-2 h-4 w-4" />
-            Add Product
-          </Button>
+        {isOwner && effectiveSellerId && (
+          <AddProductDialog sellerId={effectiveSellerId} />
         )}
       </div>
 

@@ -18,7 +18,7 @@ function initAdmin() {
 
     initializeApp({
       credential: cert(serviceAccount),
-      projectId: serviceAccount.project_id,
+      projectId: serviceAccount.projectId,
     });
   }
 }

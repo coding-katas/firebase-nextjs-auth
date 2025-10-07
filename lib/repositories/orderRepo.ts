@@ -254,7 +254,6 @@ export const orderRepo = {
 
         const orderItem: OrderItem = {
           id: itemId,
-          orderId,
           ...validatedItemData,
           lineTotalCents,
         };
