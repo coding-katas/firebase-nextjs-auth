@@ -32,6 +32,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const [initialLoad, setInitialLoad] = useState(true);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
@@ -39,12 +40,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setUser(user);
       setLoading(false);
 
-      // Handle Firestore operations separately and asynchronously
+      // Handle Firestore operations separately and asynchronously only if user exists
       if (user) {
-        // Don't await this - let it run in background
-        handleUserFirestoreDocument(user).catch((error) => {
-          console.warn('⚠️ Background Firestore operation failed:', error);
-        });
+        // Use setTimeout to defer Firestore operations until after initial render
+        setTimeout(() => {
+          handleUserFirestoreDocument(user).catch((error) => {
+            console.warn('⚠️ Background Firestore operation failed:', error);
+          });
+        }, 100);
       }
     });
 

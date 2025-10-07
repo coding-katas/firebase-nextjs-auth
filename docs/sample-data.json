@@ -1,0 +1,252 @@
+{
+  "users": [
+    {
+      "id": "user_buyer_001",
+      "email": "john.doe@example.com",
+      "name": "John Doe",
+      "roles": ["BUYER"],
+      "createdAt": "2024-01-15T10:30:00.000Z"
+    },
+    {
+      "id": "user_seller_001",
+      "email": "jane.smith@example.com",
+      "name": "Jane Smith",
+      "roles": ["BUYER", "SELLER"],
+      "createdAt": "2024-01-10T09:15:00.000Z"
+    },
+    {
+      "id": "user_seller_002",
+      "email": "mike.wilson@example.com",
+      "name": "Mike Wilson",
+      "roles": ["SELLER"],
+      "createdAt": "2024-01-20T14:45:00.000Z"
+    }
+  ],
+  "sellerProfiles": [
+    {
+      "id": "user_seller_001",
+      "displayName": "Jane's Electronics",
+      "storeName": "TechHub Pro",
+      "contactEmail": "store@techhubpro.com",
+      "active": true,
+      "createdAt": "2024-01-10T10:00:00.000Z"
+    },
+    {
+      "id": "user_seller_002",
+      "displayName": "Mike's Gadgets",
+      "storeName": "Gadget Paradise",
+      "contactEmail": "contact@gadgetparadise.com",
+      "active": true,
+      "createdAt": "2024-01-20T15:00:00.000Z"
+    }
+  ],
+  "products": [
+    {
+      "id": "prod_001",
+      "sellerId": "user_seller_001",
+      "sku": "TECH-LP-001",
+      "name": "Premium Wireless Laptop",
+      "priceCents": 129999,
+      "active": true,
+      "createdAt": "2024-02-01T08:00:00.000Z"
+    },
+    {
+      "id": "prod_002",
+      "sellerId": "user_seller_001",
+      "sku": "TECH-HP-002",
+      "name": "Noise Cancelling Headphones",
+      "priceCents": 29999,
+      "active": true,
+      "createdAt": "2024-02-01T08:30:00.000Z"
+    },
+    {
+      "id": "prod_003",
+      "sellerId": "user_seller_002",
+      "sku": "GAD-SW-003",
+      "name": "Smart Watch Pro",
+      "priceCents": 39999,
+      "active": true,
+      "createdAt": "2024-02-02T10:15:00.000Z"
+    },
+    {
+      "id": "prod_004",
+      "sellerId": "user_seller_002",
+      "sku": "GAD-TB-004",
+      "name": "Wireless Tablet",
+      "priceCents": 79999,
+      "active": false,
+      "createdAt": "2024-02-02T11:00:00.000Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": "order_001",
+      "buyerId": "user_buyer_001",
+      "sellerId": "user_seller_001",
+      "status": "SHIPPED",
+      "createdAt": "2024-02-15T14:30:00.000Z",
+      "totalCents": 159998,
+      "items": [
+        {
+          "id": "item_001",
+          "orderId": "order_001",
+          "productId": "prod_001",
+          "sellerId": "user_seller_001",
+          "quantity": 1,
+          "unitPriceCents": 129999,
+          "lineTotalCents": 129999,
+          "productName": "Premium Wireless Laptop"
+        },
+        {
+          "id": "item_002",
+          "orderId": "order_001",
+          "productId": "prod_002",
+          "sellerId": "user_seller_001",
+          "quantity": 1,
+          "unitPriceCents": 29999,
+          "lineTotalCents": 29999,
+          "productName": "Noise Cancelling Headphones"
+        }
+      ]
+    },
+    {
+      "id": "order_002",
+      "buyerId": "user_seller_001",
+      "sellerId": "user_seller_002",
+      "status": "PAID",
+      "createdAt": "2024-02-20T16:45:00.000Z",
+      "totalCents": 39999,
+      "items": [
+        {
+          "id": "item_003",
+          "orderId": "order_002",
+          "productId": "prod_003",
+          "sellerId": "user_seller_002",
+          "quantity": 1,
+          "unitPriceCents": 39999,
+          "lineTotalCents": 39999,
+          "productName": "Smart Watch Pro"
+        }
+      ]
+    },
+    {
+      "id": "order_003",
+      "buyerId": "user_buyer_001",
+      "sellerId": "user_seller_002",
+      "status": "PENDING",
+      "createdAt": "2024-02-25T12:00:00.000Z",
+      "totalCents": 79999,
+      "items": [
+        {
+          "id": "item_004",
+          "orderId": "order_003",
+          "productId": "prod_004",
+          "sellerId": "user_seller_002",
+          "quantity": 1,
+          "unitPriceCents": 79999,
+          "lineTotalCents": 79999,
+          "productName": "Wireless Tablet"
+        }
+      ]
+    }
+  ],
+  "orderItems": [
+    {
+      "id": "item_001",
+      "orderId": "order_001",
+      "productId": "prod_001",
+      "sellerId": "user_seller_001",
+      "quantity": 1,
+      "unitPriceCents": 129999,
+      "lineTotalCents": 129999,
+      "productName": "Premium Wireless Laptop"
+    },
+    {
+      "id": "item_002",
+      "orderId": "order_001",
+      "productId": "prod_002",
+      "sellerId": "user_seller_001",
+      "quantity": 1,
+      "unitPriceCents": 29999,
+      "lineTotalCents": 29999,
+      "productName": "Noise Cancelling Headphones"
+    },
+    {
+      "id": "item_003",
+      "orderId": "order_002",
+      "productId": "prod_003",
+      "sellerId": "user_seller_002",
+      "quantity": 1,
+      "unitPriceCents": 39999,
+      "lineTotalCents": 39999,
+      "productName": "Smart Watch Pro"
+    },
+    {
+      "id": "item_004",
+      "orderId": "order_003",
+      "productId": "prod_004",
+      "sellerId": "user_seller_002",
+      "quantity": 1,
+      "unitPriceCents": 79999,
+      "lineTotalCents": 79999,
+      "productName": "Wireless Tablet"
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "audit_001",
+      "resourceType": "order",
+      "resourceId": "order_001",
+      "action": "create",
+      "userId": "user_buyer_001",
+      "timestamp": "2024-02-15T14:30:00.000Z",
+      "previousData": null,
+      "newData": {
+        "status": "PENDING",
+        "totalCents": 159998
+      }
+    },
+    {
+      "id": "audit_002",
+      "resourceType": "order",
+      "resourceId": "order_001",
+      "action": "status_change",
+      "userId": "user_seller_001",
+      "timestamp": "2024-02-16T10:15:00.000Z",
+      "previousData": {
+        "status": "PENDING"
+      },
+      "newData": {
+        "status": "PAID"
+      }
+    },
+    {
+      "id": "audit_003",
+      "resourceType": "order",
+      "resourceId": "order_001",
+      "action": "status_change",
+      "userId": "user_seller_001",
+      "timestamp": "2024-02-17T09:30:00.000Z",
+      "previousData": {
+        "status": "PAID"
+      },
+      "newData": {
+        "status": "SHIPPED"
+      }
+    },
+    {
+      "id": "audit_004",
+      "resourceType": "product",
+      "resourceId": "prod_004",
+      "action": "update",
+      "userId": "user_seller_002",
+      "timestamp": "2024-02-20T11:00:00.000Z",
+      "previousData": {
+        "active": true
+      },
+      "newData": {
+        "active": false
+      }
+    }
+  ]
+}

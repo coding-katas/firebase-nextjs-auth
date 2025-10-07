@@ -17,7 +17,8 @@ export default function SignUpPage() {
     }
   }, [user, loading, router]);
 
-  if (loading) {
+  // Show signup form immediately, only show loading if user is authenticated
+  if (loading && user) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">

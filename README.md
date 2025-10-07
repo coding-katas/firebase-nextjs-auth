@@ -11,7 +11,7 @@ A complete authentication starter template built with **Next.js 15**, **Firebase
 
 - 🔐 **Firebase Authentication** - Email/password and Google OAuth
 - 🔥 **Firestore Database** - Real-time NoSQL database for user data
-- 🎨 **Shadcn UI** - Beautiful, accessible component library
+- 🎨 **Shadcn UI** - Beautiful, accessible component library (https://ui.shadcn.com/docs/components)
 - ⚡ **Next.js 15** - App Router, Server Components, TypeScript
 - 🎯 **Protected Routes** - Middleware-based route protection
 - 📱 **Responsive Design** - Mobile-first, beautiful UI

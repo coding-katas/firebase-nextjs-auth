@@ -28,24 +28,30 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 const googleProvider = new GoogleAuthProvider();
 
-// Debug Firebase connection
-console.log('🔥 Firebase initialized with project:', firebaseConfig.projectId);
+// Debug Firebase connection (defer console logs to improve performance)
+if (typeof window !== 'undefined') {
+  setTimeout(() => {
+    console.log('🔥 Firebase initialized with project:', firebaseConfig.projectId);
+  }, 0);
+}
 
 // Set auth persistence to local storage (browser restart safe)
 if (typeof window !== 'undefined') {
-  setPersistence(auth, browserLocalPersistence).then(() => {
-    console.log('✅ Auth persistence set to local storage');
-  }).catch((error) => {
-    console.warn('⚠️ Failed to set auth persistence:', error);
-  });
-
-  // Test Firestore connectivity (optional)
-  import('firebase/firestore').then(({ enableNetwork }) => {
-    // Ensure network is enabled for Firestore
-    enableNetwork(db).catch((error) => {
-      console.warn('⚠️ Failed to enable Firestore network:', error);
+  // Defer non-critical operations to avoid blocking initial load
+  setTimeout(() => {
+    setPersistence(auth, browserLocalPersistence).then(() => {
+      console.log('✅ Auth persistence set to local storage');
+    }).catch((error) => {
+      console.warn('⚠️ Failed to set auth persistence:', error);
     });
-  });
+
+    // Test Firestore connectivity (optional) - defer this too
+    import('firebase/firestore').then(({ enableNetwork }) => {
+      enableNetwork(db).catch((error) => {
+        console.warn('⚠️ Failed to enable Firestore network:', error);
+      });
+    });
+  }, 500);
 }
 
 export { app, auth, db, googleProvider };
