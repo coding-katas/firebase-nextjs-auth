@@ -28,8 +28,10 @@ export function SignInForm() {
       setSuccess(true);
       setError('');
 
-      // Redirect to dashboard after successful sign in
-      router.push('/dashboard');
+      // Immediate redirect for better UX - Firebase auth state will handle the rest
+      setTimeout(() => {
+        router.push('/dashboard');
+      }, 100);
 
     } catch (err: any) {
       console.error('❌ Sign in error:', err);

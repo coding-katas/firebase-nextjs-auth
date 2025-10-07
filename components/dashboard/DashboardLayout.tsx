@@ -2,6 +2,7 @@
 
 import { ReactNode } from "react";
 import { useUserStore } from "@/stores/userStore";
+import { useAuth } from "@/contexts/AuthContext";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
@@ -22,10 +23,38 @@ interface DashboardLayoutProps {
 }
 
 export function DashboardLayout({ children, title, description }: DashboardLayoutProps) {
-  const { currentUser, currentSellerProfile, logout } = useUserStore();
+  const { currentUser, currentSellerProfile, logout: storeLogout } = useUserStore();
+  const { user, signOut } = useAuth();
 
-  const isSeller = currentUser?.roles.includes("SELLER");
-  const isBuyer = currentUser?.roles.includes("BUYER");
+  const handleLogout = async () => {
+    try {
+      // Clear Zustand store immediately for fast UI response
+      storeLogout();
+      // Firebase logout happens in background
+      await signOut();
+    } catch (error) {
+      console.error('Logout error:', error);
+    }
+  };
+
+  // Debug logging
+  console.log('🔍 Dashboard Debug:', {
+    currentUser,
+    currentSellerProfile,
+    firebaseUser: user?.email
+  });
+
+  // Fallback user data when Zustand store is empty but Firebase user exists
+  const effectiveUser = currentUser || (user ? {
+    id: user.uid,
+    email: user.email || '',
+    name: user.displayName || user.email?.split('@')[0] || 'User',
+    roles: ['BUYER', 'SELLER'] as const, // Default to both roles for testing
+    createdAt: new Date(),
+  } : null);
+
+  const isSeller = effectiveUser?.roles.includes("SELLER");
+  const isBuyer = effectiveUser?.roles.includes("BUYER");
 
   const navigation = [
     ...(isBuyer ? [
@@ -57,15 +86,18 @@ export function DashboardLayout({ children, title, description }: DashboardLayou
               <User className="h-5 w-5 text-gray-600" />
             </div>
             <div>
-              <p className="text-sm font-medium text-gray-900">{currentUser?.name}</p>
-              <p className="text-xs text-gray-500">{currentUser?.email}</p>
+              <p className="text-sm font-medium text-gray-900">{effectiveUser?.name}</p>
+              <p className="text-xs text-gray-500">{effectiveUser?.email}</p>
               {isSeller && currentSellerProfile && (
                 <p className="text-xs text-blue-600">{currentSellerProfile.storeName}</p>
+              )}
+              {isSeller && !currentSellerProfile && (
+                <p className="text-xs text-blue-600">Default Store</p>
               )}
             </div>
           </div>
           <div className="mt-2 flex flex-wrap gap-1">
-            {currentUser?.roles.map((role) => (
+            {effectiveUser?.roles.map((role) => (
               <span
                 key={role}
                 className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${
@@ -100,7 +132,7 @@ export function DashboardLayout({ children, title, description }: DashboardLayou
         {/* Logout */}
         <div className="absolute bottom-6 left-6 right-6">
           <Button
-            onClick={logout}
+            onClick={handleLogout}
             variant="outline"
             className="w-full justify-start"
           >

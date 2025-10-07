@@ -5,17 +5,27 @@ import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Mail, Lock, User } from 'lucide-react';
+import { Mail, Lock, User, ShoppingCart, Store } from 'lucide-react';
+import { Checkbox } from '@/components/ui/checkbox';
 
 export function SignUpForm() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [name, setName] = useState('');
+  const [roles, setRoles] = useState<string[]>(['BUYER']); // Default to BUYER
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const { signUp } = useAuth();
+
+  const handleRoleChange = (role: string, checked: boolean) => {
+    if (checked) {
+      setRoles(prev => [...prev, role]);
+    } else {
+      setRoles(prev => prev.filter(r => r !== role));
+    }
+  };
 
   const validatePassword = (password: string) => {
     const minLength = 8;
@@ -62,17 +72,24 @@ export function SignUpForm() {
       return;
     }
 
+    // Check role selection
+    if (roles.length === 0) {
+      setError('Please select at least one role');
+      setLoading(false);
+      return;
+    }
+
     try {
-      await signUp(email, password, name);
-      // If we get here, the account was created successfully
+      await signUp(email, password, name, roles);
+      // Account created successfully
       console.log('✅ Account created successfully');
       setSuccess(true);
       setError('');
 
-      // Set a timeout to reset loading state if redirect doesn't happen
+      // Immediate redirect for better UX - Firebase auth state will handle the rest
       setTimeout(() => {
-        setLoading(false);
-      }, 3000);
+        window.location.href = '/dashboard';
+      }, 100);
 
     } catch (err: any) {
       console.error('❌ Sign up error:', err);
@@ -114,6 +131,45 @@ export function SignUpForm() {
                 className="pl-10"
                 required
               />
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <label className="text-sm font-medium">Account Type</label>
+            <div className="space-y-3">
+              <div className="flex items-center space-x-3 p-3 border rounded-lg">
+                <Checkbox
+                  id="buyer"
+                  checked={roles.includes('BUYER')}
+                  onCheckedChange={(checked) => handleRoleChange('BUYER', checked as boolean)}
+                />
+                <div className="flex items-center space-x-2">
+                  <ShoppingCart className="h-4 w-4 text-green-600" />
+                  <div>
+                    <label htmlFor="buyer" className="text-sm font-medium cursor-pointer">
+                      Buyer
+                    </label>
+                    <p className="text-xs text-gray-500">Purchase products from our marketplace</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center space-x-3 p-3 border rounded-lg">
+                <Checkbox
+                  id="seller"
+                  checked={roles.includes('SELLER')}
+                  onCheckedChange={(checked) => handleRoleChange('SELLER', checked as boolean)}
+                />
+                <div className="flex items-center space-x-2">
+                  <Store className="h-4 w-4 text-blue-600" />
+                  <div>
+                    <label htmlFor="seller" className="text-sm font-medium cursor-pointer">
+                      Seller
+                    </label>
+                    <p className="text-xs text-gray-500">Sell your products on our marketplace</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 

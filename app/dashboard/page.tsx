@@ -4,6 +4,7 @@ import { DashboardLayout } from "@/components/dashboard/DashboardLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useUserStore } from "@/stores/userStore";
+import { useAuth } from "@/contexts/AuthContext";
 import {
   ShoppingCart,
   Package,
@@ -15,9 +16,19 @@ import {
 
 export default function DashboardPage() {
   const { currentUser, currentSellerProfile } = useUserStore();
+  const { user } = useAuth();
 
-  const isSeller = currentUser?.roles.includes("SELLER");
-  const isBuyer = currentUser?.roles.includes("BUYER");
+  // Fallback user data when Zustand store is empty but Firebase user exists
+  const effectiveUser = currentUser || (user ? {
+    id: user.uid,
+    email: user.email || '',
+    name: user.displayName || user.email?.split('@')[0] || 'User',
+    roles: ['BUYER', 'SELLER'] as const, // Default to both roles for testing
+    createdAt: new Date(),
+  } : null);
+
+  const isSeller = effectiveUser?.roles.includes("SELLER");
+  const isBuyer = effectiveUser?.roles.includes("BUYER");
 
   const quickActions = [
     ...(isBuyer ? [
@@ -80,13 +91,13 @@ export default function DashboardPage() {
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-lg font-semibold text-gray-900">
-                  Welcome back, {currentUser?.name}!
+                  Welcome back, {effectiveUser?.name}!
                 </h3>
                 <p className="text-sm text-gray-600 mt-1">
                   Here's what's happening with your account today.
                 </p>
                 <div className="flex items-center space-x-2 mt-2">
-                  {currentUser?.roles.map((role) => (
+                  {effectiveUser?.roles.map((role) => (
                     <span
                       key={role}
                       className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${
@@ -159,7 +170,7 @@ export default function DashboardPage() {
               <div className="space-y-2">
                 <h4 className="text-sm font-medium text-gray-900">Account Type</h4>
                 <div className="flex flex-wrap gap-1">
-                  {currentUser?.roles.map((role) => (
+                  {effectiveUser?.roles.map((role) => (
                     <span
                       key={role}
                       className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-800"
@@ -173,7 +184,7 @@ export default function DashboardPage() {
               <div className="space-y-2">
                 <h4 className="text-sm font-medium text-gray-900">Member Since</h4>
                 <p className="text-sm text-gray-600">
-                  {currentUser?.createdAt ? new Date(currentUser.createdAt).toLocaleDateString() : 'N/A'}
+                  {effectiveUser?.createdAt ? new Date(effectiveUser.createdAt).toLocaleDateString() : 'N/A'}
                 </p>
               </div>
 

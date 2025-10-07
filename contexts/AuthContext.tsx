@@ -15,12 +15,14 @@ import {
 import { auth, googleProvider } from '@/lib/firebase';
 import { doc, setDoc, getDoc } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
+import { sellerProfileRepo } from '@/lib/repositories/sellerProfileRepo';
+import { buyerProfileRepo } from '@/lib/repositories/buyerProfileRepo';
 
 interface AuthContextType {
   user: User | null;
   loading: boolean;
   signIn: (email: string, password: string) => Promise<void>;
-  signUp: (email: string, password: string, name: string) => Promise<void>;
+  signUp: (email: string, password: string, name: string, roles?: string[]) => Promise<void>;
   signInWithGoogle: () => Promise<void>;
   signOut: () => Promise<void>;
   resetPassword: (email: string) => Promise<void>;
@@ -38,16 +40,32 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       console.log('🔄 Auth state changed:', user ? `User: ${user.email}` : 'No user');
       setUser(user);
-      setLoading(false);
+
+      // Set loading to false much faster on subsequent loads
+      if (initialLoad) {
+        setLoading(false);
+        setInitialLoad(false);
+      } else {
+        // For route changes, set loading to false immediately
+        setLoading(false);
+      }
 
       // Handle Firestore operations separately and asynchronously only if user exists
       if (user) {
-        // Use setTimeout to defer Firestore operations until after initial render
-        setTimeout(() => {
-          handleUserFirestoreDocument(user).catch((error) => {
-            console.warn('⚠️ Background Firestore operation failed:', error);
+        // Use requestIdleCallback for better performance, fallback to setTimeout
+        if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+          window.requestIdleCallback(() => {
+            handleUserFirestoreDocument(user).catch((error) => {
+              console.warn('⚠️ Background Firestore operation failed:', error);
+            });
           });
-        }, 100);
+        } else {
+          setTimeout(() => {
+            handleUserFirestoreDocument(user).catch((error) => {
+              console.warn('⚠️ Background Firestore operation failed:', error);
+            });
+          }, 500);
+        }
       }
     });
 
@@ -77,38 +95,31 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const signIn = async (email: string, password: string) => {
+    // Firebase auth only - no waiting for Firestore
     await signInWithEmailAndPassword(auth, email, password);
+    // Firestore operations happen in background via onAuthStateChanged
   };
 
-  const signUp = async (email: string, password: string, name: string) => {
+  const signUp = async (email: string, password: string, name: string, roles: string[] = ['BUYER']) => {
     try {
       console.log('🔄 Creating user account...');
       const userCredential = await createUserWithEmailAndPassword(auth, email, password);
       console.log('✅ Firebase Auth account created');
 
-      // Update profile with display name
-      console.log('🔄 Updating user profile...');
+      // Update profile with display name immediately
       await updateProfile(userCredential.user, {
         displayName: name,
       });
-      console.log('✅ User profile updated');
 
-      // Create user document in Firestore with error handling
-      try {
-        console.log('🔄 Creating Firestore document...');
-        await setDoc(doc(db, 'users', userCredential.user.uid), {
-          uid: userCredential.user.uid,
-          email: userCredential.user.email,
-          displayName: name,
-          photoURL: null,
-          createdAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString(),
+      // Defer Firestore operations to background for faster signup
+      if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+        window.requestIdleCallback(() => {
+          createUserFirestoreDocument(userCredential.user, name, roles);
         });
-        console.log('✅ User document created successfully in Firestore');
-      } catch (firestoreError) {
-        console.warn('⚠️ Failed to create user document in Firestore:', firestoreError);
-        // Don't throw - user account was created successfully, just Firestore failed
-        console.log('✅ Sign up completed successfully (without Firestore document)');
+      } else {
+        setTimeout(() => {
+          createUserFirestoreDocument(userCredential.user, name, roles);
+        }, 100);
       }
 
       console.log('✅ Sign up process completed successfully');
@@ -119,12 +130,68 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  const createUserFirestoreDocument = async (user: User, name: string, roles: string[]) => {
+    try {
+      console.log('🔄 Creating Firestore document in background...');
+
+      // Create user document
+      await setDoc(doc(db, 'users', user.uid), {
+        uid: user.uid,
+        email: user.email,
+        displayName: name,
+        photoURL: null,
+        roles: roles,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      });
+      console.log('✅ User document created successfully in Firestore');
+
+      // Create buyer profile if user has BUYER role
+      if (roles.includes('BUYER')) {
+        try {
+          console.log('🔄 Creating buyer profile...');
+          const buyerProfile = await buyerProfileRepo.create(user.uid, {
+            displayName: name,
+            shippingAddress: 'Default Address - Please update in profile',
+            contactEmail: user.email || '',
+            preferredPaymentMethod: 'Credit Card',
+            active: true,
+          });
+          console.log('✅ Buyer profile created successfully:', buyerProfile);
+        } catch (buyerError) {
+          console.warn('⚠️ Failed to create buyer profile:', buyerError);
+        }
+      }
+
+      // Create seller profile if user has SELLER role
+      if (roles.includes('SELLER')) {
+        try {
+          console.log('🔄 Creating seller profile...');
+          const sellerProfile = await sellerProfileRepo.create(user.uid, {
+            displayName: name,
+            storeName: `${name}'s Store`,
+            contactEmail: user.email || '',
+            active: true,
+          });
+          console.log('✅ Seller profile created successfully:', sellerProfile);
+        } catch (sellerError) {
+          console.warn('⚠️ Failed to create seller profile:', sellerError);
+        }
+      }
+
+    } catch (firestoreError) {
+      console.warn('⚠️ Failed to create user document in Firestore:', firestoreError);
+    }
+  };
+
   const signInWithGoogle = async () => {
     await signInWithPopup(auth, googleProvider);
   };
 
   const signOut = async () => {
+    // Fast logout - Firebase auth only
     await firebaseSignOut(auth);
+    // State clearing happens via onAuthStateChanged
   };
 
   const resetPassword = async (email: string) => {
@@ -165,7 +232,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     updateUserProfile,
   };
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+  return (
+    <AuthContext.Provider value={value}>
+      {children}
+    </AuthContext.Provider>
+  );
 }
 
 export function useAuth() {

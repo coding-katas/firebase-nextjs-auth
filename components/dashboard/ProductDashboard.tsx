@@ -15,7 +15,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { Plus, Edit, Trash2, Search, DollarSign } from "lucide-react";
+import { Plus, Edit, Trash2, Search, DollarSign, Package } from "lucide-react";
 import { Product } from "@/lib/schemas";
 
 interface ProductDashboardProps {
