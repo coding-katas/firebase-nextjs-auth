@@ -1,4 +1,4 @@
-import { initializeApp, getApps, getApp, type FirebaseApp } from 'firebase/app';
+import { initializeApp, getApps, getApp, SDK_VERSION, type FirebaseApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider, setPersistence, browserLocalPersistence, type Auth } from 'firebase/auth';
 import { getFirestore, type Firestore } from 'firebase/firestore';
 
@@ -32,10 +32,9 @@ try {
   app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
   auth = getAuth(app);
   
-  // Initialize Firestore with the default (primary) database
-  // Note: Named databases ('firestore-test') are not fully supported in the Web SDK
-  // Use the default database instead
-  db = getFirestore(app);
+  // Initialize Firestore with the named database 'firestore-test'
+  // Note: Named databases are supported in Public Preview
+  db = getFirestore(app, 'firestore-test');
   
   googleProvider = new GoogleAuthProvider();
   
@@ -48,8 +47,9 @@ try {
 // Debug Firebase connection (defer console logs to improve performance)
 if (typeof window !== 'undefined') {
   setTimeout(() => {
+    console.log('🔥 Firebase SDK Version:', SDK_VERSION);
     console.log('🔥 Firebase initialized with project:', firebaseConfig.projectId);
-    console.log('🔥 Using default Firestore database');
+    console.log('🔥 Using named Firestore database: firestore-test');
   }, 0);
 }
 
