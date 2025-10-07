@@ -3,7 +3,7 @@
 
 param(
     [string]$DumpFile = "firestore-dump.json",
-    [string]$DatabaseName = "innotech-science"
+    [string]$DatabaseName = "firestore-test"
 )
 
 # Set error action preference

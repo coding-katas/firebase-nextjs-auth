@@ -1,6 +1,6 @@
-import { initializeApp, getApps, getApp } from 'firebase/app';
-import { getAuth, GoogleAuthProvider, setPersistence, browserLocalPersistence } from 'firebase/auth';
-import { getFirestore } from 'firebase/firestore';
+import { initializeApp, getApps, getApp, type FirebaseApp } from 'firebase/app';
+import { getAuth, GoogleAuthProvider, setPersistence, browserLocalPersistence, type Auth } from 'firebase/auth';
+import { getFirestore, type Firestore } from 'firebase/firestore';
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -23,15 +23,33 @@ if (!firebaseConfig.apiKey || firebaseConfig.apiKey === 'your-firebase-api-key')
 }
 
 // Initialize Firebase (client-side)
-const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
-const auth = getAuth(app);
-const db = getFirestore(app);
-const googleProvider = new GoogleAuthProvider();
+let app: FirebaseApp;
+let auth: Auth;
+let db: Firestore;
+let googleProvider: GoogleAuthProvider;
+
+try {
+  app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
+  auth = getAuth(app);
+  
+  // Initialize Firestore with the default (primary) database
+  // Note: Named databases ('firestore-test') are not fully supported in the Web SDK
+  // Use the default database instead
+  db = getFirestore(app);
+  
+  googleProvider = new GoogleAuthProvider();
+  
+  console.log('✅ Firebase initialized successfully');
+} catch (error) {
+  console.error('❌ Failed to initialize Firebase:', error);
+  throw error;
+}
 
 // Debug Firebase connection (defer console logs to improve performance)
 if (typeof window !== 'undefined') {
   setTimeout(() => {
     console.log('🔥 Firebase initialized with project:', firebaseConfig.projectId);
+    console.log('🔥 Using default Firestore database');
   }, 0);
 }
 
@@ -43,13 +61,6 @@ if (typeof window !== 'undefined') {
       console.log('✅ Auth persistence set to local storage');
     }).catch((error) => {
       console.warn('⚠️ Failed to set auth persistence:', error);
-    });
-
-    // Test Firestore connectivity (optional) - defer this too
-    import('firebase/firestore').then(({ enableNetwork }) => {
-      enableNetwork(db).catch((error) => {
-        console.warn('⚠️ Failed to enable Firestore network:', error);
-      });
     });
   }, 500);
 }

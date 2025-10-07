@@ -23,7 +23,18 @@ function initAdmin() {
   }
 }
 
-initAdmin();
+// Only initialize on server-side
+let adminAuth: ReturnType<typeof getAuth> | null = null;
+let adminDb: ReturnType<typeof getFirestore> | null = null;
 
-export const adminAuth = getAuth();
-export const adminDb = getFirestore();
+if (typeof window === 'undefined') {
+  try {
+    initAdmin();
+    adminAuth = getAuth();
+    adminDb = getFirestore();
+  } catch (error) {
+    console.error('❌ Failed to initialize Firebase Admin:', error);
+  }
+}
+
+export { adminAuth, adminDb };

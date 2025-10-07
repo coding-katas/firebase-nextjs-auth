@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clear Firestore Storage</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px 32px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 10px 0;
+            cursor: pointer;
+            border: none;
+            border-radius: 4px;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .status {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧹 Clear Firestore Storage</h1>
+        <p>This page will clear all browser storage including:</p>
+        <ul>
+            <li>IndexedDB (Firestore cache)</li>
+            <li>LocalStorage</li>
+            <li>SessionStorage</li>
+            <li>Cookies</li>
+        </ul>
+        <button onclick="clearAllStorage()">Clear All Storage & Reload</button>
+        <div id="status"></div>
+    </div>
+
+    <script>
+        async function clearAllStorage() {
+            const statusEl = document.getElementById('status');
+            statusEl.className = 'status info';
+            statusEl.innerHTML = 'Clearing storage...';
+
+            try {
+                // Clear localStorage
+                localStorage.clear();
+                console.log('✅ localStorage cleared');
+
+                // Clear sessionStorage
+                sessionStorage.clear();
+                console.log('✅ sessionStorage cleared');
+
+                // Clear all IndexedDB databases
+                const databases = await indexedDB.databases();
+                for (const db of databases) {
+                    if (db.name) {
+                        indexedDB.deleteDatabase(db.name);
+                        console.log(`✅ Deleted IndexedDB: ${db.name}`);
+                    }
+                }
+
+                // Clear cookies
+                document.cookie.split(";").forEach(function(c) { 
+                    document.cookie = c.replace(/^ +/, "").replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/"); 
+                });
+                console.log('✅ Cookies cleared');
+
+                statusEl.className = 'status success';
+                statusEl.innerHTML = '✅ All storage cleared! Reloading in 2 seconds...';
+
+                // Reload after 2 seconds
+                setTimeout(() => {
+                    window.location.href = '/';
+                }, 2000);
+
+            } catch (error) {
+                statusEl.className = 'status';
+                statusEl.style.backgroundColor = '#f8d7da';
+                statusEl.style.color = '#721c24';
+                statusEl.innerHTML = `❌ Error: ${error.message}`;
+                console.error('Error clearing storage:', error);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,473 @@
+{
+  "users": [
+    {
+      "name": "projects/project-custom-01/databases/innotech-science/documents/users/4JSYAvahpSOiiFTymRgN",
+      "fields": {
+        "name": {"stringValue": "Dr. Marie Dubois"},
+        "email": {"stringValue": "marie.dubois@univ-paris.fr"},
+        "passwordHash": {"stringValue": "$2b$12$pmoc.Y5TwApm7QGTXmDwxuYz8CgxF/4hlYfmmUvQcUVccIs0Setoy"},
+        "avatar": {"stringValue": "https://images.unsplash.com/photo-1494790108755-2616b612b05b?w=150"},
+        "institution": {"stringValue": "Université de Paris"},
+        "department": {"stringValue": "Laboratoire de Biotechnologie"},
+        "userType": {"stringValue": "chercheur"},
+        "title": {"stringValue": "Docteur en Biotechnologie"},
+        "address": {"stringValue": "123 Avenue de la Recherche\n75005 Paris, France"},
+        "phone": {"stringValue": "+33 6 12 34 56 78"},
+        "website": {"stringValue": "www.univ-paris-biotech.fr/marie-dubois"},
+        "biography": {"stringValue": "Spécialiste en biotechnologie avec 15 ans d'expérience en recherche fondamentale et appliquée. Expert en biologie moléculaire et développement de thérapies innovantes."},
+        "experience": {"stringValue": "15+ années d'expérience"},
+        "researchFocus": {"arrayValue": {"values": [{"stringValue": "Intelligence Artificielle"}, {"stringValue": "Traitement du Langage Naturel"}, {"stringValue": "Computer Vision"}, {"stringValue": "Robotique"}, {"stringValue": "Biotechnologie"}, {"stringValue": "Génétique"}, {"stringValue": "Biologie moléculaire"}]}},
+        "certifications": {"arrayValue": {"values": [{"stringValue": "HDR en Biotechnologie"}, {"stringValue": "Certification GCP"}, {"stringValue": "Research Ethics Certification"}]}},
+        "publications": {"integerValue": "15"},
+        "projects": {"integerValue": "8"},
+        "citations": {"integerValue": "342"},
+        "isActive": {"booleanValue": true},
+        "createdAt": {"timestampValue": "2024-01-15T09:30:00.000Z"},
+        "updatedAt": {"timestampValue": "2024-12-01T14:22:00.000Z"},
+        "lastLogin": {"timestampValue": "2024-12-14T08:15:00.000Z"}
+      },
+      "createTime": "2024-01-15T09:30:00.123456Z",
+      "updateTime": "2024-12-14T08:15:00.123456Z"
+    },
+    {
+      "name": "projects/project-custom-01/databases/innotech-science/documents/users/e2yPhLnrDkx9XQvZlnrB",
+      "fields": {
+        "name": {"stringValue": "Innotech Industries SAS"},
+        "email": {"stringValue": "contact@innotech-industries.fr"},
+        "passwordHash": {"stringValue": "$2b$12$pmoc.Y5TwApm7QGTXmDwxuYz8CgxF/4hlYfmmUvQcUVccIs0Setoy"},
+        "avatar": {"stringValue": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150"},
+        "institution": {"stringValue": "Innotech Industries SAS"},
+        "department": {"stringValue": "Technologies Industrielles Avancées"},
+        "userType": {"stringValue": "industriel"},
+        "siret": {"stringValue": "12345678901234"},
+        "sector": {"stringValue": "Technologies Industrielles Avancées"},
+        "workforce": {"stringValue": "250-500 employés"},
+        "address": {"stringValue": "123 Avenue de l'Innovation\n69000 Lyon, France"},
+        "phone": {"stringValue": "+33 4 12 34 56 78"},
+        "website": {"stringValue": "www.innotech-industries.fr"},
+        "description": {"stringValue": "Spécialisée dans le développement et la fabrication de solutions technologiques innovantes pour l'industrie 4.0, notre entreprise se concentre sur l'automatisation intelligente, l'IoT industriel et les systèmes d'optimisation énergétique."},
+        "researchFocus": {"arrayValue": {"values": [{"stringValue": "Automatisation Industrielle"}, {"stringValue": "IoT Industriel"}, {"stringValue": "Intelligence Artificielle"}, {"stringValue": "Optimisation Énergétique"}, {"stringValue": "Robotique Collaborative"}, {"stringValue": "Cybersécurité Industrielle"}, {"stringValue": "Maintenance Prédictive"}, {"stringValue": "Jumeau Numérique"}, {"stringValue": "Industrie 4.0"}, {"stringValue": "Systèmes Embarqués"}]}},
+        "certifications": {"arrayValue": {"values": [{"stringValue": "ISO 9001:2015 - Management Qualité"}, {"stringValue": "ISO 27001 - Sécurité Information"}, {"stringValue": "French Tech - Innovation Technologique"}]}},
+        "publications": {"integerValue": "3"},
+        "projects": {"integerValue": "12"},
+        "citations": {"integerValue": "89"},
+        "isActive": {"booleanValue": true},
+        "createdAt": {"timestampValue": "2024-02-10T11:45:00.000Z"},
+        "updatedAt": {"timestampValue": "2024-12-10T16:30:00.000Z"},
+        "lastLogin": {"timestampValue": "2024-12-13T15:45:00.000Z"}
+      },
+      "createTime": "2024-02-10T11:45:00.123456Z",
+      "updateTime": "2024-12-13T15:45:00.123456Z"
+    },
+    {
+      "name": "projects/project-custom-01/databases/innotech-science/documents/users/mK8nPqRtWvY3sZbCdFgH",
+      "fields": {
+        "name": {"stringValue": "Jean-Michel Dubois"},
+        "email": {"stringValue": "j.dubois@innovbridge.fr"},
+        "passwordHash": {"stringValue": "$2b$12$pmoc.Y5TwApm7QGTXmDwxuYz8CgxF/4hlYfmmUvQcUVccIs0Setoy"},
+        "avatar": {"stringValue": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150"},
+        "institution": {"stringValue": "InnovBridge Consulting"},
+        "department": {"stringValue": "Division Innovation Ouverte"},
+        "userType": {"stringValue": "intermediaire"},
+        "title": {"stringValue": "Directeur Innovation & Partenariats"},
+        "specialty": {"stringValue": "Intermédiation Technologique & Transfert d'Innovation"},
+        "experience": {"stringValue": "15+ années d'expérience"},
+        "address": {"stringValue": "123 Avenue de l'Innovation\n75015 Paris, France"},
+        "phone": {"stringValue": "+33 6 12 34 56 78"},
+        "website": {"stringValue": "www.innovbridge-consulting.fr"},
+        "biography": {"stringValue": "Spécialiste en innovation ouverte avec 15 ans d'expérience dans la mise en relation entre entreprises et laboratoires de recherche. Expert en transfert de technologies et développement de partenariats stratégiques."},
+        "researchFocus": {"arrayValue": {"values": [{"stringValue": "Innovation Ouverte"}, {"stringValue": "Transfert de Technologies"}, {"stringValue": "Partenariats Stratégiques"}, {"stringValue": "Financement Innovation"}, {"stringValue": "Commercialisation de technologies"}, {"stringValue": "Propriété Intellectuelle"}, {"stringValue": "Écosystèmes d'innovation"}, {"stringValue": "Valorisation de la recherche"}]}},
+        "certifications": {"arrayValue": {"values": [{"stringValue": "Certified Innovation Manager - Certification en management de l'innovation"}, {"stringValue": "Technology Transfer Professional - Professionnel du transfert de technologie"}, {"stringValue": "Project Management Professional - Gestion de projets certifiée PMP"}]}},
+        "publications": {"integerValue": "7"},
+        "projects": {"integerValue": "25"},
+        "citations": {"integerValue": "156"},
+        "isActive": {"booleanValue": true},
+        "createdAt": {"timestampValue": "2024-01-20T14:15:00.000Z"},
+        "updatedAt": {"timestampValue": "2024-12-12T10:20:00.000Z"},
+        "lastLogin": {"timestampValue": "2024-12-14T09:30:00.000Z"}
+      },
+      "createTime": "2024-01-20T14:15:00.123456Z",
+      "updateTime": "2024-12-14T09:30:00.123456Z"
+    },
+    {
+      "name": "projects/project-custom-01/databases/innotech-science/documents/users/pL5oSrTuXw8yB1cF4gJ7",
+      "fields": {
+        "name": {"stringValue": "Dr. Alexandre Rousseau"},
+        "email": {"stringValue": "a.rousseau@cnrs.fr"},
+        "passwordHash": {"stringValue": "$2b$12$pmoc.Y5TwApm7QGTXmDwxuYz8CgxF/4hlYfmmUvQcUVccIs0Setoy"},
+        "avatar": {"stringValue": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150"},
+        "institution": {"stringValue": "CNRS"},
+        "department": {"stringValue": "Institut de Physique"},
+        "userType": {"stringValue": "chercheur"},
+        "title": {"stringValue": "Directeur de Recherche CNRS"},
+        "address": {"stringValue": "123 Avenue de la Science\n75016 Paris, France"},
+        "phone": {"stringValue": "+33 6 12 34 56 79"},
+        "website": {"stringValue": "www.cnrs-physique.fr/alexandre-rousseau"},
+        "biography": {"stringValue": "Physicien spécialisé en physique quantique et nanotechnologies avec plus de 20 ans d'expérience en recherche fondamentale. Expert reconnu en développement de matériaux quantiques."},
+        "experience": {"stringValue": "20+ années d'expérience"},
+        "researchFocus": {"arrayValue": {"values": [{"stringValue": "Physique quantique"}, {"stringValue": "Nanotechnologie"}, {"stringValue": "Matériaux avancés"}, {"stringValue": "Supraconductivité"}, {"stringValue": "Spintronique"}, {"stringValue": "Photonique"}, {"stringValue": "Électronique quantique"}, {"stringValue": "Capteurs quantiques"}]}},
+        "certifications": {"arrayValue": {"values": [{"stringValue": "HDR en Physique des Matériaux"}, {"stringValue": "Fellow of the European Physical Society"}, {"stringValue": "Advanced Research Fellow"}]}},
+        "publications": {"integerValue": "28"},
+        "projects": {"integerValue": "6"},
+        "citations": {"integerValue": "578"},
+        "isActive": {"booleanValue": true},
+        "createdAt": {"timestampValue": "2024-03-05T16:20:00.000Z"},
+        "updatedAt": {"timestampValue": "2024-12-11T13:45:00.000Z"},
+        "lastLogin": {"timestampValue": "2024-12-14T07:20:00.000Z"}
+      },
+      "createTime": "2024-03-05T16:20:00.123456Z",
+      "updateTime": "2024-12-14T07:20:00.123456Z"
+    },
+    {
+      "name": "projects/project-custom-01/databases/innotech-science/documents/users/aD8mN3qR7sU0vW4xY8zA",
+      "fields": {
+        "name": {"stringValue": "Admin System"},
+        "email": {"stringValue": "admin@innotech-science.fr"},
+        "passwordHash": {"stringValue": "$2b$12$pmoc.Y5TwApm7QGTXmDwxuYz8CgxF/4hlYfmmUvQcUVccIs0Setoy"},
+        "avatar": {"stringValue": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150"},
+        "institution": {"stringValue": "InnoTech Science Platform"},
+        "department": {"stringValue": "Administration & Analytics"},
+        "userType": {"stringValue": "intermediaire"},
+        "isAdmin": {"booleanValue": true},
+        "adminRoles": {"arrayValue": {"values": [{"stringValue": "analytics"}, {"stringValue": "user_management"}, {"stringValue": "system_config"}, {"stringValue": "content_moderation"}]}},
+        "title": {"stringValue": "Administrateur de Plateforme"},
+        "specialty": {"stringValue": "Administration Système & Analyse de Données"},
+        "experience": {"stringValue": "10+ années d'expérience"},
+        "address": {"stringValue": "123 Avenue de la Technologie\n75001 Paris, France"},
+        "phone": {"stringValue": "+33 6 12 34 56 80"},
+        "website": {"stringValue": "www.innotech-science.fr"},
+        "biography": {"stringValue": "Administrateur système spécialisé dans la gestion de plateformes collaboratives et l'analyse de données. Expert en optimisation de processus et en facilitation de partenariats technologiques."},
+        "researchFocus": {"arrayValue": {"values": [{"stringValue": "Administration de Plateforme"}, {"stringValue": "Analyse de Données"}, {"stringValue": "Optimisation des Processus"}, {"stringValue": "Gestion des Utilisateurs"}, {"stringValue": "Business Intelligence"}, {"stringValue": "Data Mining"}, {"stringValue": "Visualisation de Données"}, {"stringValue": "Gouvernance Numérique"}]}},
+        "certifications": {"arrayValue": {"values": [{"stringValue": "Certified Systems Administrator"}, {"stringValue": "Data Analytics Professional"}, {"stringValue": "Platform Management Specialist"}, {"stringValue": "Digital Innovation Manager"}]}},
+        "publications": {"integerValue": "5"},
+        "projects": {"integerValue": "50"},
+        "citations": {"integerValue": "120"},
+        "isActive": {"booleanValue": true},
+        "createdAt": {"timestampValue": "2024-01-01T00:00:00.000Z"},
+        "updatedAt": {"timestampValue": "2024-12-14T10:00:00.000Z"},
+        "lastLogin": {"timestampValue": "2024-12-14T10:30:00.000Z"}
+      },
+      "createTime": "2024-01-01T00:00:00.123456Z",
+      "updateTime": "2024-12-14T10:30:00.123456Z"
+    }
+  ],
+  "projects": [
+    {
+      "name": "projects/project-custom-01/databases/innotech-science/documents/projects/8hK2mN6pQ9rS3tV7wX0y",
+      "fields": {
+        "title": {"stringValue": "Développement de biomarqueurs pour le diagnostic précoce"},
+        "description": {"stringValue": "Recherche et développement de nouveaux biomarqueurs pour améliorer le diagnostic précoce des maladies neurodégénératives. Ce projet vise à identifier des marqueurs spécifiques dans le sang et le liquide céphalorachidien."},
+        "progress": {"integerValue": "75"},
+        "collaborators": {"arrayValue": {"values": [{"stringValue": "4JSYAvahpSOiiFTymRgN"}, {"stringValue": "e2yPhLnrDkx9XQvZlnrB"}]}},
+        "ownerId": {"stringValue": "4JSYAvahpSOiiFTymRgN"},
+        "status": {"stringValue": "active"},
+        "tags": {"arrayValue": {"values": [{"stringValue": "biotechnologie"}, {"stringValue": "diagnostic"}, {"stringValue": "biomarqueurs"}]}},
+        "visibility": {"stringValue": "public"},
+        "researchArea": {"stringValue": "Biotechnologie médicale"},
+        "createdAt": {"timestampValue": "2024-06-15T10:00:00.000Z"},
+        "updatedAt": {"timestampValue": "2024-12-10T15:30:00.000Z"}
+      },
+      "createTime": "2024-06-15T10:00:00.123456Z",
+      "updateTime": "2024-12-10T15:30:00.123456Z"
+    },
+    {
+      "name": "projects/project-custom-01/databases/innotech-science/documents/projects/B4cE8fH1iJ5kL9nM2oP6",
+      "fields": {
+        "title": {"stringValue": "Innovation en nanotechnologie quantique"},
+        "description": {"stringValue": "Développement de nouveaux matériaux quantiques à l'échelle nanométrique pour des applications en informatique quantique et en capteurs ultra-sensibles."},
+        "progress": {"integerValue": "45"},
+        "collaborators": {"arrayValue": {"values": [{"stringValue": "pL5oSrTuXw8yB1cF4gJ7"}, {"stringValue": "mK8nPqRtWvY3sZbCdFgH"}]}},
+        "ownerId": {"stringValue": "pL5oSrTuXw8yB1cF4gJ7"},
+        "status": {"stringValue": "active"},
+        "tags": {"arrayValue": {"values": [{"stringValue": "nanotechnologie"}, {"stringValue": "quantique"}, {"stringValue": "matériaux"}]}},
+        "visibility": {"stringValue": "collaborative"},
+        "researchArea": {"stringValue": "Physique des matériaux"},
+        "createdAt": {"timestampValue": "2024-08-20T14:30:00.000Z"},
+        "updatedAt": {"timestampValue": "2024-12-12T11:15:00.000Z"}
+      },
+      "createTime": "2024-08-20T14:30:00.123456Z",
+      "updateTime": "2024-12-12T11:15:00.123456Z"
+    },
+    {
+      "name": "projects/project-custom-01/databases/innotech-science/documents/projects/Q3rS7tU0vW4xY8zA2bC5",
+      "fields": {
+        "title": {"stringValue": "Plateforme de transfert technologique"},
+        "description": {"stringValue": "Création d'une plateforme numérique pour faciliter le transfert de technologies entre laboratoires de recherche et entreprises industrielles."},
+        "progress": {"integerValue": "90"},
+        "collaborators": {"arrayValue": {"values": [{"stringValue": "mK8nPqRtWvY3sZbCdFgH"}, {"stringValue": "e2yPhLnrDkx9XQvZlnrB"}, {"stringValue": "4JSYAvahpSOiiFTymRgN"}]}},
+        "ownerId": {"stringValue": "mK8nPqRtWvY3sZbCdFgH"},
+        "status": {"stringValue": "active"},
+        "tags": {"arrayValue": {"values": [{"stringValue": "transfert technologique"}, {"stringValue": "plateforme numérique"}, {"stringValue": "innovation"}]}},
+        "visibility": {"stringValue": "public"},
+        "researchArea": {"stringValue": "Innovation collaborative"},
+        "createdAt": {"timestampValue": "2024-04-10T09:15:00.000Z"},
+        "updatedAt": {"timestampValue": "2024-12-13T16:45:00.000Z"}
+      },
+      "createTime": "2024-04-10T09:15:00.123456Z",
+      "updateTime": "2024-12-13T16:45:00.123456Z"
+    }
+  ],
+  "publications": [
+    {
+      "name": "projects/project-custom-01/databases/innotech-science/documents/publications/F6gH0iJ4kL8nM2oP5qR9",
+      "fields": {
+        "title": {"stringValue": "Novel Biomarkers for Early Detection of Alzheimer's Disease"},
+        "abstract": {"stringValue": "This study presents the identification and validation of novel biomarkers in cerebrospinal fluid for the early detection of Alzheimer's disease. We analyzed samples from 150 patients and identified three protein markers with high sensitivity and specificity."},
+        "journal": {"stringValue": "Nature Neuroscience"},
+        "doi": {"stringValue": "10.1038/nn.2024.1234"},
+        "status": {"stringValue": "published"},
+        "authorIds": {"arrayValue": {"values": [{"stringValue": "4JSYAvahpSOiiFTymRgN"}, {"stringValue": "pL5oSrTuXw8yB1cF4gJ7"}]}},
+        "coAuthors": {"integerValue": "2"},
+        "publishedDate": {"timestampValue": "2024-11-15T00:00:00.000Z"},
+        "submittedDate": {"timestampValue": "2024-09-01T00:00:00.000Z"},
+        "tags": {"arrayValue": {"values": [{"stringValue": "alzheimer"}, {"stringValue": "biomarqueurs"}, {"stringValue": "diagnostic"}]}},
+        "citations": {"integerValue": "23"},
+        "createdAt": {"timestampValue": "2024-09-01T10:30:00.000Z"},
+        "updatedAt": {"timestampValue": "2024-11-15T12:00:00.000Z"}
+      },
+      "createTime": "2024-09-01T10:30:00.123456Z",
+      "updateTime": "2024-11-15T12:00:00.123456Z"
+    },
+    {
+      "name": "projects/project-custom-01/databases/innotech-science/documents/publications/S3tV7wX0yA4bC8fH1iJ5",
+      "fields": {
+        "title": {"stringValue": "Quantum Dots for Advanced Sensing Applications"},
+        "abstract": {"stringValue": "We demonstrate the synthesis and characterization of novel quantum dots with enhanced sensing capabilities for biological and environmental applications. The quantum dots show remarkable stability and sensitivity."},
+        "journal": {"stringValue": "Advanced Materials"},
+        "doi": {"stringValue": "10.1002/adma.2024.5678"},
+        "status": {"stringValue": "in-review"},
+        "authorIds": {"arrayValue": {"values": [{"stringValue": "pL5oSrTuXw8yB1cF4gJ7"}, {"stringValue": "4JSYAvahpSOiiFTymRgN"}]}},
+        "coAuthors": {"integerValue": "2"},
+        "submittedDate": {"timestampValue": "2024-12-01T00:00:00.000Z"},
+        "tags": {"arrayValue": {"values": [{"stringValue": "quantum dots"}, {"stringValue": "nanotechnologie"}, {"stringValue": "capteurs"}]}},
+        "citations": {"integerValue": "0"},
+        "createdAt": {"timestampValue": "2024-11-20T14:15:00.000Z"},
+        "updatedAt": {"timestampValue": "2024-12-01T09:30:00.000Z"}
+      },
+      "createTime": "2024-11-20T14:15:00.123456Z",
+      "updateTime": "2024-12-01T09:30:00.123456Z"
+    }
+  ],
+  "forumPosts": [
+    {
+      "name": "projects/project-custom-01/databases/innotech-science/documents/forumPosts/kL8nM2oP5qR9sT3vW7xA",
+      "fields": {
+        "title": {"stringValue": "Appel à collaboration : projet biomarqueurs"},
+        "content": {"stringValue": "Bonjour à tous, nous recherchons des partenaires industriels pour le développement et la commercialisation de nouveaux biomarqueurs de diagnostic. Notre équipe a développé des marqueurs innovants avec une précision de détection de 95%. Nous cherchons des entreprises intéressées par le transfert de cette technologie."},
+        "authorId": {"stringValue": "4JSYAvahpSOiiFTymRgN"},
+        "category": {"stringValue": "collaboration"},
+        "tags": {"arrayValue": {"values": [{"stringValue": "biomarqueurs"}, {"stringValue": "collaboration"}, {"stringValue": "transfert technologique"}]}},
+        "replies": {"integerValue": "3"},
+        "views": {"integerValue": "127"},
+        "isLocked": {"booleanValue": false},
+        "isPinned": {"booleanValue": true},
+        "lastActivity": {"timestampValue": "2024-12-13T15:20:00.000Z"},
+        "createdAt": {"timestampValue": "2024-12-10T11:30:00.000Z"},
+        "updatedAt": {"timestampValue": "2024-12-10T11:30:00.000Z"}
+      },
+      "createTime": "2024-12-10T11:30:00.123456Z",
+      "updateTime": "2024-12-13T15:20:00.123456Z"
+    },
+    {
+      "name": "projects/project-custom-01/databases/innotech-science/documents/forumPosts/Y0zA4bC8fH1iJ5kL8nM2",
+      "fields": {
+        "title": {"stringValue": "Financement pour projets nanotechnologie"},
+        "content": {"stringValue": "Je partage cette information sur les nouveaux appels à projets de l'ANR pour la nanotechnologie. Les dossiers sont à déposer avant le 15 janvier 2025. N'hésitez pas si vous avez des questions sur les critères d'éligibilité."},
+        "authorId": {"stringValue": "mK8nPqRtWvY3sZbCdFgH"},
+        "category": {"stringValue": "financement"},
+        "tags": {"arrayValue": {"values": [{"stringValue": "financement"}, {"stringValue": "ANR"}, {"stringValue": "nanotechnologie"}]}},
+        "replies": {"integerValue": "1"},
+        "views": {"integerValue": "89"},
+        "isLocked": {"booleanValue": false},
+        "isPinned": {"booleanValue": false},
+        "lastActivity": {"timestampValue": "2024-12-12T14:45:00.000Z"},
+        "createdAt": {"timestampValue": "2024-12-11T16:15:00.000Z"},
+        "updatedAt": {"timestampValue": "2024-12-11T16:15:00.000Z"}
+      },
+      "createTime": "2024-12-11T16:15:00.123456Z",
+      "updateTime": "2024-12-12T14:45:00.123456Z"
+    }
+  ],
+  "forumReplies": [
+    {
+      "name": "projects/project-custom-01/databases/innotech-science/documents/forumReplies/oP5qR9sT3vW7xA0bC4fH",
+      "fields": {
+        "postId": {"stringValue": "kL8nM2oP5qR9sT3vW7xA"},
+        "authorId": {"stringValue": "e2yPhLnrDkx9XQvZlnrB"},
+        "content": {"stringValue": "Très intéressant ! Notre entreprise pourrait être intéressée par ce type de partenariat. Pouvez-vous nous contacter pour discuter des modalités de collaboration ?"},
+        "likes": {"integerValue": "2"},
+        "likedBy": {"arrayValue": {"values": [{"stringValue": "4JSYAvahpSOiiFTymRgN"}, {"stringValue": "mK8nPqRtWvY3sZbCdFgH"}]}},
+        "createdAt": {"timestampValue": "2024-12-11T09:45:00.000Z"},
+        "updatedAt": {"timestampValue": "2024-12-11T09:45:00.000Z"}
+      },
+      "createTime": "2024-12-11T09:45:00.123456Z",
+      "updateTime": "2024-12-11T09:45:00.123456Z"
+    },
+    {
+      "name": "projects/project-custom-01/databases/innotech-science/documents/forumReplies/H1iJ5kL8nM2oP5qR9sT3",
+      "fields": {
+        "postId": {"stringValue": "kL8nM2oP5qR9sT3vW7xA"},
+        "authorId": {"stringValue": "mK8nPqRtWvY3sZbCdFgH"},
+        "content": {"stringValue": "Je peux vous mettre en relation avec des investisseurs spécialisés dans le domaine médical. Contactez-moi en privé pour plus d'informations."},
+        "likes": {"integerValue": "1"},
+        "likedBy": {"arrayValue": {"values": [{"stringValue": "4JSYAvahpSOiiFTymRgN"}]}},
+        "createdAt": {"timestampValue": "2024-12-12T14:20:00.000Z"},
+        "updatedAt": {"timestampValue": "2024-12-12T14:20:00.000Z"}
+      },
+      "createTime": "2024-12-12T14:20:00.123456Z",
+      "updateTime": "2024-12-12T14:20:00.123456Z"
+    }
+  ],
+  "notifications": [
+    {
+      "name": "projects/project-custom-01/databases/innotech-science/documents/notifications/vW7xA0bC4fH1iJ5kL8nM",
+      "fields": {
+        "recipientId": {"stringValue": "4JSYAvahpSOiiFTymRgN"},
+        "type": {"stringValue": "collaboration"},
+        "title": {"stringValue": "Nouvelle demande de collaboration"},
+        "content": {"stringValue": "Jean-Pierre Martin souhaite collaborer sur votre projet 'Développement de biomarqueurs'"},
+        "isRead": {"booleanValue": false},
+        "actionUrl": {"stringValue": "/dashboard/projects/8hK2mN6pQ9rS3tV7wX0y"},
+        "metadata": {"mapValue": {"fields": {"projectId": {"stringValue": "8hK2mN6pQ9rS3tV7wX0y"}, "fromUserId": {"stringValue": "e2yPhLnrDkx9XQvZlnrB"}}}},
+        "createdAt": {"timestampValue": "2024-12-13T10:15:00.000Z"},
+        "updatedAt": {"timestampValue": "2024-12-13T10:15:00.000Z"}
+      },
+      "createTime": "2024-12-13T10:15:00.123456Z",
+      "updateTime": "2024-12-13T10:15:00.123456Z"
+    },
+    {
+      "name": "projects/project-custom-01/databases/innotech-science/documents/notifications/M2oP5qR9sT3vW7xA0bC4",
+      "fields": {
+        "recipientId": {"stringValue": "pL5oSrTuXw8yB1cF4gJ7"},
+        "type": {"stringValue": "publication"},
+        "title": {"stringValue": "Article accepté"},
+        "content": {"stringValue": "Votre article 'Novel Biomarkers for Early Detection' a été accepté pour publication"},
+        "isRead": {"booleanValue": true},
+        "actionUrl": {"stringValue": "/dashboard/publications/F6gH0iJ4kL8nM2oP5qR9"},
+        "metadata": {"mapValue": {"fields": {"publicationId": {"stringValue": "F6gH0iJ4kL8nM2oP5qR9"}}}},
+        "createdAt": {"timestampValue": "2024-11-14T16:30:00.000Z"},
+        "updatedAt": {"timestampValue": "2024-11-15T08:45:00.000Z"}
+      },
+      "createTime": "2024-11-14T16:30:00.123456Z",
+      "updateTime": "2024-11-15T08:45:00.123456Z"
+    }
+  ],
+  "collaborationRequests": [
+    {
+      "name": "projects/project-custom-01/databases/innotech-science/documents/collaborationRequests/fH1iJ5kL8nM2oP5qR9sT",
+      "fields": {
+        "fromUserId": {"stringValue": "e2yPhLnrDkx9XQvZlnrB"},
+        "toUserId": {"stringValue": "4JSYAvahpSOiiFTymRgN"},
+        "projectId": {"stringValue": "8hK2mN6pQ9rS3tV7wX0y"},
+        "message": {"stringValue": "Bonjour, notre entreprise serait très intéressée par une collaboration sur votre projet de biomarqueurs. Nous avons l'expertise industrielle et les moyens de développement nécessaires pour commercialiser cette innovation."},
+        "status": {"stringValue": "pending"},
+        "type": {"stringValue": "project"},
+        "createdAt": {"timestampValue": "2024-12-13T09:30:00.000Z"},
+        "updatedAt": {"timestampValue": "2024-12-13T09:30:00.000Z"}
+      },
+      "createTime": "2024-12-13T09:30:00.123456Z",
+      "updateTime": "2024-12-13T09:30:00.123456Z"
+    },
+    {
+      "name": "projects/project-custom-01/databases/innotech-science/documents/collaborationRequests/T3vW7xA0bC4fH1iJ5kL8",
+      "fields": {
+        "fromUserId": {"stringValue": "mK8nPqRtWvY3sZbCdFgH"},
+        "toUserId": {"stringValue": "pL5oSrTuXw8yB1cF4gJ7"},
+        "publicationId": {"stringValue": "S3tV7wX0yA4bC8fH1iJ5"},
+        "message": {"stringValue": "Votre recherche sur les quantum dots pourrait intéresser plusieurs de nos partenaires industriels. Souhaiteriez-vous que je facilite des rencontres ?"},
+        "status": {"stringValue": "accepted"},
+        "type": {"stringValue": "research"},
+        "responseMessage": {"stringValue": "Excellente idée ! Je serais ravi de rencontrer vos partenaires."},
+        "respondedAt": {"timestampValue": "2024-12-12T11:20:00.000Z"},
+        "createdAt": {"timestampValue": "2024-12-11T15:45:00.000Z"},
+        "updatedAt": {"timestampValue": "2024-12-12T11:20:00.000Z"}
+      },
+      "createTime": "2024-12-11T15:45:00.123456Z",
+      "updateTime": "2024-12-12T11:20:00.123456Z"
+    }
+  ],
+  "analyticsEvents": [
+    {
+      "name": "projects/project-custom-01/databases/innotech-science/documents/analyticsEvents/nM2oP5qR9sT3vW7xA0bC",
+      "fields": {
+        "userId": {"stringValue": "4JSYAvahpSOiiFTymRgN"},
+        "sessionId": {"stringValue": "sess_20241214_001"},
+        "eventType": {"stringValue": "project_view"},
+        "eventData": {"mapValue": {"fields": {"projectId": {"stringValue": "8hK2mN6pQ9rS3tV7wX0y"}, "duration": {"integerValue": "120"}}}},
+        "userAgent": {"stringValue": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"},
+        "ipAddress": {"stringValue": "192.168.1.100"},
+        "timestamp": {"timestampValue": "2024-12-14T08:15:30.000Z"},
+        "createdAt": {"timestampValue": "2024-12-14T08:15:30.000Z"},
+        "updatedAt": {"timestampValue": "2024-12-14T08:15:30.000Z"}
+      },
+      "createTime": "2024-12-14T08:15:30.123456Z",
+      "updateTime": "2024-12-14T08:15:30.123456Z"
+    }
+  ],
+  "systemConfigs": [
+    {
+      "name": "projects/project-custom-01/databases/innotech-science/documents/systemConfigs/C4fH1iJ5kL8nM2oP5qR9",
+      "fields": {
+        "key": {"stringValue": "max_collaborators_per_project"},
+        "value": {"integerValue": "10"},
+        "description": {"stringValue": "Nombre maximum de collaborateurs par projet"},
+        "isActive": {"booleanValue": true},
+        "createdAt": {"timestampValue": "2024-01-01T00:00:00.000Z"},
+        "updatedAt": {"timestampValue": "2024-01-01T00:00:00.000Z"}
+      },
+      "createTime": "2024-01-01T00:00:00.123456Z",
+      "updateTime": "2024-01-01T00:00:00.123456Z"
+    },
+    {
+      "name": "projects/project-custom-01/databases/innotech-science/documents/systemConfigs/sT3vW7xA0bC4fH1iJ5kL",
+      "fields": {
+        "key": {"stringValue": "forum_post_max_length"},
+        "value": {"integerValue": "5000"},
+        "description": {"stringValue": "Longueur maximale d'un post de forum en caractères"},
+        "isActive": {"booleanValue": true},
+        "createdAt": {"timestampValue": "2024-01-01T00:00:00.000Z"},
+        "updatedAt": {"timestampValue": "2024-01-01T00:00:00.000Z"}
+      },
+      "createTime": "2024-01-01T00:00:00.123456Z",
+      "updateTime": "2024-01-01T00:00:00.123456Z"
+    }
+  ],
+  "fileUploads": [
+    {
+      "name": "projects/project-custom-01/databases/innotech-science/documents/fileUploads/8nM2oP5qR9sT3vW7xA0b",
+      "fields": {
+        "originalName": {"stringValue": "research-data-biomarkers.pdf"},
+        "filename": {"stringValue": "file_20241201_biomarkers_data.pdf"},
+        "path": {"stringValue": "/uploads/projects/8hK2mN6pQ9rS3tV7wX0y/file_20241201_biomarkers_data.pdf"},
+        "size": {"integerValue": "2048576"},
+        "mimeType": {"stringValue": "application/pdf"},
+        "uploadedBy": {"stringValue": "4JSYAvahpSOiiFTymRgN"},
+        "associatedWith": {"mapValue": {"fields": {"type": {"stringValue": "project"}, "id": {"stringValue": "8hK2mN6pQ9rS3tV7wX0y"}}}},
+        "isPublic": {"booleanValue": false},
+        "createdAt": {"timestampValue": "2024-12-01T14:30:00.000Z"},
+        "updatedAt": {"timestampValue": "2024-12-01T14:30:00.000Z"}
+      },
+      "createTime": "2024-12-01T14:30:00.123456Z",
+      "updateTime": "2024-12-01T14:30:00.123456Z"
+    }
+  ],
+  "searchIndexes": [
+    {
+      "name": "projects/project-custom-01/databases/innotech-science/documents/searchIndexes/C4fH1iJ5kL8nM2oP5qR",
+      "fields": {
+        "documentType": {"stringValue": "project"},
+        "documentId": {"stringValue": "8hK2mN6pQ9rS3tV7wX0y"},
+        "title": {"stringValue": "Développement de biomarqueurs pour le diagnostic précoce"},
+        "content": {"stringValue": "Recherche et développement de nouveaux biomarqueurs pour améliorer le diagnostic précoce des maladies neurodégénératives"},
+        "tags": {"arrayValue": {"values": [{"stringValue": "biotechnologie"}, {"stringValue": "diagnostic"}, {"stringValue": "biomarqueurs"}]}},
+        "keywords": {"arrayValue": {"values": [{"stringValue": "biomarqueurs"}, {"stringValue": "diagnostic"}, {"stringValue": "neurodégénératives"}, {"stringValue": "précoce"}]}},
+        "searchableText": {"stringValue": "Développement de biomarqueurs pour le diagnostic précoce Recherche et développement de nouveaux biomarqueurs pour améliorer le diagnostic précoce des maladies neurodégénératives biotechnologie diagnostic biomarqueurs"},
+        "lastIndexed": {"timestampValue": "2024-12-10T15:30:00.000Z"},
+        "createdAt": {"timestampValue": "2024-06-15T10:30:00.000Z"},
+        "updatedAt": {"timestampValue": "2024-12-10T15:30:00.000Z"}
+      },
+      "createTime": "2024-06-15T10:30:00.123456Z",
+      "updateTime": "2024-12-10T15:30:00.123456Z"
+    }
+  ]
+}

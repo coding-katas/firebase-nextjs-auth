@@ -2,17 +2,20 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { userRepo } from "@/lib/repositories/userRepo";
 import { sellerProfileRepo } from "@/lib/repositories/sellerProfileRepo";
-import { User, CreateUser, UpdateUser, SellerProfile, CreateSellerProfile, UpdateSellerProfile } from "@/lib/schemas";
+import { buyerProfileRepo } from "@/lib/repositories/buyerProfileRepo";
+import { User, CreateUser, UpdateUser, BuyerProfile, CreateBuyerProfile, UpdateBuyerProfile, SellerProfile, CreateSellerProfile, UpdateSellerProfile } from "@/lib/schemas";
 
 type UserState = {
   // Current user state
   currentUser: User | null;
   currentSellerProfile: SellerProfile | null;
+  currentBuyerProfile: BuyerProfile | null;
   isAuthenticated: boolean;
 
   // Users and profiles
   usersById: Record<string, User>;
   sellerProfilesById: Record<string, SellerProfile>;
+  buyerProfilesById: Record<string, BuyerProfile>;
   loading: boolean;
   updating: Record<string, boolean>;
   error?: string;
@@ -33,6 +36,13 @@ type UserState = {
   deleteSellerProfile: (id: string) => Promise<void>;
   loadActiveSellerProfiles: () => Promise<void>;
 
+  // Buyer Profile Actions
+  loadBuyerProfile: (id: string) => Promise<void>;
+  createBuyerProfile: (id: string, profileData: CreateBuyerProfile) => Promise<BuyerProfile | null>;
+  updateBuyerProfile: (id: string, updates: UpdateBuyerProfile) => Promise<void>;
+  deleteBuyerProfile: (id: string) => Promise<void>;
+  loadActiveBuyerProfiles: () => Promise<void>;
+
   // Auth helpers
   logout: () => void;
   clearError: () => void;
@@ -44,9 +54,11 @@ export const useUserStore = create<UserState>()(
       // Initial state
       currentUser: null,
       currentSellerProfile: null,
+      currentBuyerProfile: null,
       isAuthenticated: false,
       usersById: {},
       sellerProfilesById: {},
+      buyerProfilesById: {},
       loading: false,
       updating: {},
       error: undefined,
@@ -63,6 +75,13 @@ export const useUserStore = create<UserState>()(
           get().loadSellerProfile(user.id);
         } else {
           set({ currentSellerProfile: null });
+        }
+
+        // Load buyer profile if user has BUYER role
+        if (user && user.roles.includes("BUYER")) {
+          get().loadBuyerProfile(user.id);
+        } else {
+          set({ currentBuyerProfile: null });
         }
       },
 
@@ -297,11 +316,118 @@ export const useUserStore = create<UserState>()(
         }
       },
 
+      // Buyer Profile Actions
+      async loadBuyerProfile(id: string) {
+        set({ loading: true, error: undefined });
+        try {
+          const profile = await buyerProfileRepo.getById(id);
+          if (profile) {
+            set((state) => ({
+              buyerProfilesById: { ...state.buyerProfilesById, [id]: profile },
+              currentBuyerProfile: state.currentUser?.id === id ? profile : state.currentBuyerProfile,
+              loading: false,
+            }));
+          } else {
+            set({ loading: false });
+          }
+        } catch (error: any) {
+          set({ loading: false, error: error.message || "Failed to load buyer profile" });
+        }
+      },
+
+      async createBuyerProfile(id: string, profileData: CreateBuyerProfile) {
+        set({ loading: true, error: undefined });
+        try {
+          const profile = await buyerProfileRepo.create(id, profileData);
+          set((state) => ({
+            buyerProfilesById: { ...state.buyerProfilesById, [id]: profile },
+            currentBuyerProfile: state.currentUser?.id === id ? profile : state.currentBuyerProfile,
+            loading: false,
+          }));
+          return profile;
+        } catch (error: any) {
+          set({ loading: false, error: error.message || "Failed to create buyer profile" });
+          return null;
+        }
+      },
+
+      async updateBuyerProfile(id: string, updates: UpdateBuyerProfile) {
+        const originalProfile = get().buyerProfilesById[id];
+        if (!originalProfile) {
+          set({ error: "Buyer profile not found" });
+          return;
+        }
+
+        // Optimistic update
+        const updatedProfile = { ...originalProfile, ...updates };
+        set((state) => ({
+          buyerProfilesById: { ...state.buyerProfilesById, [id]: updatedProfile },
+          updating: { ...state.updating, [id]: true },
+          error: undefined,
+          currentBuyerProfile: state.currentUser?.id === id ? updatedProfile : state.currentBuyerProfile,
+        }));
+
+        try {
+          await buyerProfileRepo.update(id, updates);
+        } catch (error: any) {
+          // Rollback on failure
+          set((state) => ({
+            buyerProfilesById: { ...state.buyerProfilesById, [id]: originalProfile },
+            currentBuyerProfile: state.currentUser?.id === id ? originalProfile : state.currentBuyerProfile,
+            error: error.message || "Failed to update buyer profile",
+          }));
+        } finally {
+          set((state) => {
+            const { [id]: _, ...rest } = state.updating;
+            return { updating: rest };
+          });
+        }
+      },
+
+      async deleteBuyerProfile(id: string) {
+        set((state) => ({ updating: { ...state.updating, [id]: true }, error: undefined }));
+        try {
+          await buyerProfileRepo.delete(id);
+          set((state) => {
+            const { [id]: _, ...remainingProfiles } = state.buyerProfilesById;
+            const { [id]: __, ...remainingUpdating } = state.updating;
+
+            return {
+              buyerProfilesById: remainingProfiles,
+              updating: remainingUpdating,
+              currentBuyerProfile: state.currentUser?.id === id ? null : state.currentBuyerProfile,
+            };
+          });
+        } catch (error: any) {
+          set((state) => {
+            const { [id]: _, ...rest } = state.updating;
+            return { updating: rest, error: error.message || "Failed to delete buyer profile" };
+          });
+        }
+      },
+
+      async loadActiveBuyerProfiles() {
+        set({ loading: true, error: undefined });
+        try {
+          const profiles = await buyerProfileRepo.getActiveProfiles();
+          set((state) => ({
+            buyerProfilesById: {
+              ...state.buyerProfilesById,
+              ...profiles.reduce((acc, profile) => ({ ...acc, [profile.id]: profile }), {}),
+            },
+            loading: false,
+          }));
+        } catch (error: any) {
+          set({ loading: false, error: error.message || "Failed to load active buyer profiles" });
+        }
+      },
+
       // Auth helpers
       logout() {
         set({
           currentUser: null,
           currentSellerProfile: null,
+          currentBuyerProfile: null,
           isAuthenticated: false,
           error: undefined,
         });
@@ -316,6 +442,7 @@ export const useUserStore = create<UserState>()(
       partialize: (state) => ({
         currentUser: state.currentUser,
         currentSellerProfile: state.currentSellerProfile,
+        currentBuyerProfile: state.currentBuyerProfile,
         isAuthenticated: state.isAuthenticated,
       }),
     }

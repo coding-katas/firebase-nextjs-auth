@@ -60,6 +60,7 @@ This model includes users, products, and orders, with roles for "BUYER" and "SEL
 ```mermaid
 erDiagram
   USERS ||--o| SELLER_PROFILES : "optional if role includes SELLER"
+  USERS ||--o| BUYER_PROFILES : "optional if role includes BUYER"
   USERS ||--o{ ORDERS : "places (as BUYER)"
   SELLER_PROFILES ||--o{ PRODUCTS : "lists"
   PRODUCTS ||--o{ ORDER_ITEMS : "referenced_by"
@@ -69,7 +70,17 @@ erDiagram
     string id
     string email
     string name
-    string[] roles  "e.g. [""BUYER""], [""SELLER""]"
+    string[] roles
+    timestamp createdAt
+  }
+
+  BUYER_PROFILES {
+    string id        "== userId of buyer"
+    string displayName
+    string shippingAddress
+    string contactEmail
+    string preferredPaymentMethod
+    boolean active
     timestamp createdAt
   }
 
@@ -117,6 +128,7 @@ erDiagram
 ### Collection Paths
 
 - `users/{userId}`
+- `buyerProfiles/{buyerId}` (ID should match the userId of the buyer)
 - `sellerProfiles/{sellerId}` (ID should match the userId of the seller)
 - `products/{productId}`
 - `orders/{orderId}`

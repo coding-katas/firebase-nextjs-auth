@@ -12,6 +12,17 @@ export const UserZ = z.object({
   createdAt: z.date(),
 });
 
+// Buyer Profile Schema
+export const BuyerProfileZ = z.object({
+  id: z.string(), // matches userId
+  displayName: z.string().min(1),
+  shippingAddress: z.string().min(1),
+  contactEmail: z.string().email(),
+  preferredPaymentMethod: z.string().optional(),
+  active: z.boolean(),
+  createdAt: z.date(),
+});
+
 // Seller Profile Schema
 export const SellerProfileZ = z.object({
   id: z.string(), // matches userId
@@ -63,6 +74,9 @@ export const OrderZ = z.object({
 export const CreateUserZ = UserZ.omit({ id: true, createdAt: true });
 export const UpdateUserZ = CreateUserZ.partial();
 
+export const CreateBuyerProfileZ = BuyerProfileZ.omit({ id: true, createdAt: true });
+export const UpdateBuyerProfileZ = CreateBuyerProfileZ.partial();
+
 export const CreateSellerProfileZ = SellerProfileZ.omit({ id: true, createdAt: true });
 export const UpdateSellerProfileZ = CreateSellerProfileZ.partial();
 
@@ -84,6 +98,7 @@ export const ProductUpdatePriceZ = z.object({
 
 // TypeScript types
 export type User = z.infer<typeof UserZ>;
+export type BuyerProfile = z.infer<typeof BuyerProfileZ>;
 export type SellerProfile = z.infer<typeof SellerProfileZ>;
 export type Product = z.infer<typeof ProductZ>;
 export type Order = z.infer<typeof OrderZ>;
@@ -93,6 +108,8 @@ export type OrderStatus = z.infer<typeof OrderStatusZ>;
 
 export type CreateUser = z.infer<typeof CreateUserZ>;
 export type UpdateUser = z.infer<typeof UpdateUserZ>;
+export type CreateBuyerProfile = z.infer<typeof CreateBuyerProfileZ>;
+export type UpdateBuyerProfile = z.infer<typeof UpdateBuyerProfileZ>;
 export type CreateSellerProfile = z.infer<typeof CreateSellerProfileZ>;
 export type UpdateSellerProfile = z.infer<typeof UpdateSellerProfileZ>;
 export type CreateProduct = z.infer<typeof CreateProductZ>;
